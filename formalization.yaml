@@ -23,17 +23,18 @@ classification:
   msc2020: ["05C81", "37B15"]
 
 sources:
-  - title: "First proof of Ferudun's counting conjectures 1-3 for OEIS A402155"
+  - title: "Proof of Ferudun's counting conjectures 1-3 for OEIS A402155"
     type: original-proof
     relationship: other
+    note: "The author knows of no earlier proof, but no literature search was made, so priority and novelty are unknown."
   - title: "A402155: landing points of walks guided by turning arrows"
     authors:
       - "Alper Ferudun"
     id: "https://oeis.org/A402155"
     type: "web post"
     location: "https://oeis.org/A402155"
-    relationship: background
-    note: "States the conjectures proved here. The row bound follows Sections 2.7 and 4.2 of the accompanying notes, https://oeis.org/A402155/a402155.txt."
+    relationship: other
+    note: "This OEIS entry posed the three conjectures that this project proves; the proofs here are not taken from it. The row bound follows Sections 2.7 and 4.2 of the accompanying notes, https://oeis.org/A402155/a402155.txt."
     author_endorsement: not-contacted
   - title: "Formal Conjectures: OEIS/402155.lean"
     authors:
@@ -44,7 +45,10 @@ sources:
     note: "The definitions and the statement of opposite_landing_counts are copied verbatim from this file."
     license: "Apache-2.0"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/402155.lean"
+    relationship: builds-on
+    note: "Reuses the definitions Site, move, simulate, landings and a, and the statement of opposite_landing_counts, verbatim; that file leaves the statement unproved. This submission supplies all proofs, plus the statements and proofs of sign_balance, first_appearance and tail_comparison."
 
 status:
   scope: >-
@@ -101,7 +105,7 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Each positive k appears, and appears strictly before -k."
-    - source: "Tail inequality (new)"
+    - source: "Tail inequality (strengthening of conjecture 2)"
       lean: "OeisA402155.tail_comparison"
       module: "Challenge"
       status: proved
